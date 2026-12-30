@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2457d6">
+<meta name="description" content="从零开始学习英语：字母、单词、听说读写与每日练习">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<title>英语起步 · 零基础学习</title>
+</head>
+<body>
+<header class="top">
+  <div><div class="eyebrow">YOUR DAILY ENGLISH</div><h1>英语起步</h1><p>每天一点点，从零开始</p></div>
+  <div class="streak">🔥 <b id="streak">0</b><small>连续学习天</small></div>
+</header>
+<main>
+<section class="welcome card">
+  <div><span class="tag">第 1 阶段 · 零基础</span><h2>今天也来学一点英语吧！</h2><p>先认识字母，再学发音、单词和简单句子。</p></div>
+  <div class="progress-wrap"><div class="progress-label"><span>整体学习进度</span><b id="progressText">0%</b></div><div class="bar"><i id="progressBar"></i></div></div>
+</section>
+<nav class="tabs" aria-label="学习模块">
+<button class="tab active" data-tab="home">首页</button><button class="tab" data-tab="alphabet">学字母</button><button class="tab" data-tab="words">背单词</button><button class="tab" data-tab="practice">练习</button><button class="tab" data-tab="plan">学习计划</button>
+</nav>
+<section id="home" class="panel active">
+  <h2>今天的学习任务</h2>
+  <div class="task-grid">
+    <button class="task card" data-go="alphabet"><span class="task-icon">🔤</span><b>认识字母</b><small>26 个英文字母</small><span class="task-cta">开始学习 →</span></button>
+    <button class="task card" data-go="words"><span class="task-icon">📚</span><b>基础单词</b><small>从最常用的词开始</small><span class="task-cta">开始学习 →</span></button>
+    <button class="task card" data-go="practice"><span class="task-icon">🎧</span><b>听说读写</b><small>听、读、说、写综合练习</small><span class="task-cta">开始练习 →</span></button>
+    <button class="task card" data-go="plan"><span class="task-icon">🗓️</span><b>每日计划</b><small>每天 15–20 分钟</small><span class="task-cta">查看计划 →</span></button>
+  </div>
+  <div class="card tip"><b>💡 学习小提示</b><p>不要急着背很多内容。先把字母名称和基本发音认熟，每天复习，比一次学很久更有效。</p></div>
+  <div class="card"><h3>今日学习记录</h3><p class="muted" id="todayRecord">今天还没有完成学习任务。</p></div>
+</section>
+<section id="alphabet" class="panel">
+  <div class="section-head"><div><h2>认识 26 个英文字母</h2><p class="muted">点击字母，听它的英文名称。</p></div><span class="tag" id="letterCount">0 / 26 已学</span></div>
+  <div class="alphabet-grid" id="alphabetGrid"></div>
+  <div class="card lesson" id="letterDetail"><div class="big-letter">A a</div><h3>字母 A</h3><p>英文名称：/eɪ/，读起来像字母名称 “诶”。</p><button class="primary" id="speakLetter">🔊 听发音</button> <button class="secondary" id="markLetter">标记为已学习</button></div>
+  <div class="row-actions"><button class="secondary" id="prevLetter">← 上一个</button><button class="primary" id="nextLetter">下一个 →</button></div>
+</section>
+<section id="words" class="panel">
+  <div class="section-head"><div><h2>第一组基础单词</h2><p class="muted">先从生活中最常见的词开始。</p></div><span class="tag" id="wordCount">0 / 12 已掌握</span></div>
+  <div class="word-card card" id="wordCard"><div class="word-emoji">👋</div><div class="word-en" id="wordEn">hello</div><div class="word-pron" id="wordPron">/həˈloʊ/</div><div class="word-cn" id="wordCn">你好</div><button class="primary" id="speakWord">🔊 听单词</button></div>
+  <div class="row-actions"><button class="secondary" id="prevWord">← 上一个</button><button class="primary" id="knownWord">我认识这个词 ✓</button><button class="secondary" id="nextWord">下一个 →</button></div>
+  <p class="muted center">小技巧：先听发音，再大声跟读 3 遍，然后看中文意思。</p>
+</section>
+<section id="practice" class="panel">
+  <h2>听说读写训练</h2><p class="muted">用同一个简单句子练习四项技能。</p>
+  <div class="card practice-card"><span class="tag">今日句子</span><div class="sentence">My name is Alex.</div><div class="translation">我的名字叫 Alex。</div><button class="primary" id="speakSentence">🔊 听句子</button></div>
+  <div class="card exercise"><h3>🎧 听力</h3><p>点击播放句子，听一听里面有哪些词。</p><button class="secondary" id="listenAgain">播放句子</button></div>
+  <div class="card exercise"><h3>🗣️ 口语</h3><p>跟着读：My name is Alex.</p><button class="secondary" id="speakAgain">播放示范发音</button><p class="muted">然后自己大声跟读 3 遍。若浏览器支持语音输入，可以使用下面的按钮。</p><button class="secondary" id="voiceInput">🎙️ 尝试语音识别</button><p id="voiceResult" class="muted"></p></div>
+  <div class="card exercise"><h3>📖 阅读</h3><p>My = 我的； name = 名字； is = 是。</p><p>整句话的意思是：我的名字叫 Alex。</p></div>
+  <div class="card exercise"><h3>✍️ 写作</h3><p>试着把句子抄写一遍：</p><input id="writingInput" placeholder="在这里输入：My name is Alex."><button class="primary" id="checkWriting">检查答案</button><p id="writingFeedback" class="muted"></p></div>
+  <button class="primary full" id="finishPractice">完成今天练习</button>
+</section>
+<section id="plan" class="panel">
+  <h2>你的零基础学习路线</h2><p class="muted">建议每天 15–20 分钟，先坚持 30 天。</p>
+  <div class="timeline">
+    <div class="phase"><span>第 1 周</span><b>字母与发音</b><p>认识 26 个字母、大小写、字母名称和基础发音。</p></div>
+    <div class="phase"><span>第 2 周</span><b>生活基础词汇</b><p>数字、颜色、家庭、食物、常见物品，每天 10 个词。</p></div>
+    <div class="phase"><span>第 3 周</span><b>简单句子</b><p>学习问候、自我介绍、I am…、I like… 等句型。</p></div>
+    <div class="phase"><span>第 4 周</span><b>听说读写入门</b><p>短对话、听写、简单阅读和 3–5 句英文表达。</p></div>
+  </div>
+  <div class="card"><h3>学习习惯建议</h3><ul><li>5 分钟：复习昨天内容</li><li>5 分钟：学习新字母或单词</li><li>5 分钟：听发音并跟读</li><li>5 分钟：做小测试或写句子</li></ul></div>
+  <button class="secondary full" id="resetProgress">重置本机学习记录</button>
+</section>
+</main>
+<footer>英语起步 · 第一版<br><small>基础功能免费；语音效果取决于你的安卓设备和浏览器。</small></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
